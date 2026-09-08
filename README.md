@@ -10,6 +10,8 @@
 ![CloudWatch](https://img.shields.io/badge/CloudWatch-Flow%20Logs-FF4F8B?style=for-the-badge&logo=amazoncloudwatch&logoColor=white)
 ![IAM](https://img.shields.io/badge/IAM-Access%20Control-DD344C?style=for-the-badge&logo=amazonaws&logoColor=white)
 
+## Overview
+
 One `main.tf`. A hardened, audit-ready AWS account: multi-AZ VPC, encrypted audit trail, threat detection, and compliance recording — no modules, no bootstrap, no remote state required.
 
 ## Contents
@@ -50,26 +52,39 @@ One `main.tf`. A hardened, audit-ready AWS account: multi-AZ VPC, encrypted audi
 
 ### 4.1 Deployment
 
-| Init & Validate | Plan |
-|---|---|
-| ![terraform init](images/01-terraform-init.jpg "terraform init and fmt") | ![terraform plan](images/03-terraform-plan.jpg "terraform plan - 49 to add") |
+**Init & Validate**
+![terraform init](Images/01-terraform-init.jpg "terraform init and fmt")
 
-| Apply | Outputs |
-|---|---|
-| ![terraform apply](images/07-terraform-apply.jpg "Apply complete") | ![terraform output](images/08-terraform-outputs.jpg "Resource IDs from state") |
+**Plan**
+![terraform plan](Images/03-terraform-plan.jpg "terraform plan - 49 to add")
+
+**Apply**
+![terraform apply](Images/07-terraform-apply.jpg "Apply complete")
+
+**Outputs**
+![terraform output](Images/08-terraform-outputs.jpg "Resource IDs from state")
 
 ### 4.2 AWS Console Verification
 
 Account identifiers are redacted in every screenshot below.
 
-| Resource | Screenshot |
-|----------|------------|
-| VPC | ![VPC](images/09-vpc.jpg "VPC details") |
-| Subnets (3 public + 3 private) | ![Subnets](images/10-subnets.jpg "Subnet list") |
-| NAT Gateways | ![NAT Gateways](images/11-nat-gateways.jpg "NAT gateway list") |
-| S3 Audit Bucket | ![S3 audit bucket](images/12-s3-audit-bucket.jpg "Audit bucket objects") |
-| CloudTrail | ![CloudTrail](images/13-cloudtrail.jpg "Multi-region trail") |
-| GuardDuty | ![GuardDuty](images/14-guardduty.jpg "GuardDuty summary") |
+**VPC**
+![VPC](Images/09-vpc.jpg "VPC details")
+
+**Subnets (3 public + 3 private)**
+![Subnets](Images/10-subnets.jpg "Subnet list")
+
+**NAT Gateways**
+![NAT Gateways](Images/11-nat-gateways.jpg "NAT gateway list")
+
+**S3 Audit Bucket**
+![S3 audit bucket](Images/12-s3-audit-bucket.jpg "Audit bucket objects")
+
+**CloudTrail**
+![CloudTrail](Images/13-cloudtrail.jpg "Multi-region trail")
+
+**GuardDuty**
+![GuardDuty](Images/14-guardduty.jpg "GuardDuty summary")
 
 ## 5. Getting Started
 
@@ -89,7 +104,7 @@ Tear it all down:
 terraform destroy
 ```
 
-![terraform destroy](images/15-terraform-destroy.jpg "Destroy complete - 49 resources destroyed")
+![terraform destroy](Images/15-terraform-destroy.jpg "Destroy complete - 49 resources destroyed")
 
 ## 6. Troubleshooting
 
@@ -104,9 +119,14 @@ Two issues hit during deployment, both tied to the VPC Flow Logs CloudWatch log 
 MSYS_NO_PATHCONV=1 terraform import aws_cloudwatch_log_group.vpc_flow_logs /aws/vpc/aws-landing-zone/flow-logs
 ```
 
-| Log group already exists | Path mangled by shell | Fixed via import |
-|---|---|---|
-| ![error 1](images/04-error.jpg "ResourceAlreadyExistsException") | ![error 2](images/05-error2.jpg "InvalidParameterException from path conversion") | ![fix](images/06-flow-logs-import.jpg "Log group imported successfully") |
+**Log group already exists**
+![error 1](Images/04-error.jpg "ResourceAlreadyExistsException")
+
+**Path mangled by shell**
+![error 2](Images/05-error2.jpg "InvalidParameterException from path conversion")
+
+**Fixed via import**
+![fix](Images/06-flow-logs-import.jpg "Log group imported successfully")
 
 ## 7. Author
 
