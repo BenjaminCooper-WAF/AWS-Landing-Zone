@@ -1,4 +1,4 @@
-# Simple AWS Landing Zone
+# AWS Landing Zone
 
 ![AWS](https://img.shields.io/badge/AWS-CLOUD-F3702A?style=for-the-badge&logo=amazonaws&logoColor=white)
 ![Terraform](https://img.shields.io/badge/TERRAFORM-%E2%89%A51.8-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
